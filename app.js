@@ -202,7 +202,33 @@ function druckFreischalten(id) {
   rezeptDetailRendern();
 }
 
-// Knöpfe unter den Rezeptdaten: Kochmodus und Drucken
+// ---------- Rezept teilen ----------
+
+// Am Handy öffnet sich das Teilen-Menü, sonst wird der Link kopiert
+async function rezeptTeilen(knopf) {
+  const rezept = alleRezepteGlobal.find(r => rezeptId(r) === knopf.dataset.id);
+  if (!rezept) return;
+  const url = new URL(rezeptLink(rezept), location.href).href;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: rezept.titel, url });
+      return;
+    } catch (fehler) {
+      if (fehler.name === "AbortError") return; // Menü selbst geschlossen
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(url);
+    knopf.textContent = "✓ Link kopiert";
+    setTimeout(() => { knopf.textContent = "🔗 Teilen"; }, 2000);
+  } catch {
+    window.prompt("Link zum Kopieren:", url);
+  }
+}
+
+// Knöpfe unter den Rezeptdaten: Kochmodus, Drucken und Teilen
 function aktionenHtml(rezept) {
   const knoepfe = [];
   if (rezept.schritte?.length) {
@@ -220,7 +246,8 @@ function aktionenHtml(rezept) {
       knoepfe.push(`<button type="button" class="kochmodus-knopf druck-knopf" disabled title="Dir fehlen noch ${fehlt} Coins">🖨 Drucken ab ${DRUCK_PREIS} Coins</button>`);
     }
   }
-  return knoepfe.length ? `<div class="rezept-aktionen">${knoepfe.join("")}</div>` : "";
+  knoepfe.push(`<button type="button" class="kochmodus-knopf druck-knopf" id="teilen-knopf" data-id="${htmlEscape(rezeptId(rezept))}">🔗 Teilen</button>`);
+  return `<div class="rezept-aktionen">${knoepfe.join("")}</div>`;
 }
 
 // Eintrag der aktuellen Seite aus navigation.json; ohne Zeitraum ist die Seite immer verfügbar
@@ -665,6 +692,12 @@ function interaktionenInitialisieren() {
   document.addEventListener("click", e => {
     if (e.target.closest("#kochmodus-starten")) {
       kochmodusOeffnen();
+      return;
+    }
+
+    const teilen = e.target.closest("#teilen-knopf");
+    if (teilen) {
+      rezeptTeilen(teilen);
       return;
     }
 
