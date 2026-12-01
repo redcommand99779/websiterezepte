@@ -993,48 +993,6 @@ a:focus-visible {
   box-shadow: 0 0 10px rgba(var(--akzent-rgb), 0.4);
 }
 
-.admin-bereich {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 3rem;
-}
-
-.admin-toggle {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  background: var(--karte-bg);
-  border: 1px solid var(--linie);
-  color: var(--text);
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 0.15s ease, border-color 0.15s ease;
-}
-
-.admin-toggle:hover,
-.admin-toggle:focus-visible {
-  opacity: 1;
-  border-color: var(--akzent);
-}
-
-.admin-badge {
-  display: none;
-  background: var(--karte-bg);
-  border: 1px solid var(--backen);
-  color: var(--backen);
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  box-shadow: 0 0 12px rgba(255, 46, 166, 0.4);
-}
-
-:root[data-admin] .admin-badge {
-  display: inline-block;
-}
-
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
@@ -1225,7 +1183,6 @@ body.startseite .leinwand-p {
   .seitenleiste-knopf,
   .seitenleiste-hintergrund,
   .kochmodus,
-  .leinwand-element[data-typ="admin"],
   .zurueck-link,
   .herz,
   .rezept-aktionen,

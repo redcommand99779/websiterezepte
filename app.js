@@ -66,10 +66,6 @@ function aktiveDatei() {
   return location.pathname.split("/").pop() || "index.html";
 }
 
-function adminAktiv() {
-  return document.documentElement.hasAttribute("data-admin");
-}
-
 // Zeitraum als { von: "MM-TT", bis: "MM-TT" }, jedes Jahr gültig; von > bis geht über den Jahreswechsel
 function zeitraumVerfuegbar(zeitraum, heute = new Date()) {
   const jetzt = String(heute.getMonth() + 1).padStart(2, "0") + "-" + String(heute.getDate()).padStart(2, "0");
@@ -122,9 +118,9 @@ function freischaltungBis(label) {
   return bis > Date.now() ? bis : 0;
 }
 
-// Ein Navigationseintrag ist gesperrt, wenn sein Zeitraum nicht läuft, kein Admin-Modus an ist und keine Coin-Freischaltung gilt
+// Ein Navigationseintrag ist gesperrt, wenn sein Zeitraum nicht läuft, keine Coin-Freischaltung gilt
 function eintragGesperrt(eintrag) {
-  return Boolean(eintrag?.zeitraum) && !adminAktiv() && !zeitraumVerfuegbar(eintrag.zeitraum) && !freischaltungBis(eintrag.label);
+  return Boolean(eintrag?.zeitraum) && !zeitraumVerfuegbar(eintrag.zeitraum) && !freischaltungBis(eintrag.label);
 }
 
 function coinsAbziehen(menge) {
@@ -168,7 +164,7 @@ function freischaltBlock(eintrag) {
 
 function freischaltHinweis(eintrag) {
   const bis = freischaltungBis(eintrag?.label);
-  if (!bis || adminAktiv() || zeitraumVerfuegbar(eintrag.zeitraum)) return "";
+  if (!bis || zeitraumVerfuegbar(eintrag.zeitraum)) return "";
 
   const zeit = new Date(bis).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" });
   return `<p class="freischalten-hinweis">🔓 Mit Coins freigeschaltet bis ${htmlEscape(zeit)} Uhr.</p>`;
@@ -188,7 +184,7 @@ function druckFreigaben() {
 }
 
 function druckFrei(rezept) {
-  return adminAktiv() || druckFreigaben().includes(rezeptId(rezept));
+  return druckFreigaben().includes(rezeptId(rezept));
 }
 
 function druckFreischalten(id) {
@@ -716,25 +712,6 @@ function sucheInitialisieren() {
   if (feld) feld.addEventListener("input", gridRendern);
 }
 
-function adminModusInitialisieren() {
-  const knopf = document.getElementById("admin-toggle");
-  if (!knopf) return;
-
-  function anwenden(aktiv) {
-    document.documentElement.toggleAttribute("data-admin", aktiv);
-    knopf.textContent = aktiv ? "🔧 Admin-Modus: AN" : "🔧 Admin-Modus";
-    knopf.setAttribute("aria-pressed", String(aktiv));
-    localStorage.setItem("adminModus", aktiv ? "1" : "0");
-    zeitraumSperrenAktualisieren();
-  }
-
-  anwenden(localStorage.getItem("adminModus") === "1");
-
-  knopf.addEventListener("click", () => {
-    anwenden(!adminAktiv());
-  });
-}
-
 // ---------- Seitenleiste ----------
 
 // Münzstand der Schwesterseite Rezepte-Spiele (gleiche Herkunft, gleicher localStorage-Schlüssel)
@@ -1003,13 +980,6 @@ function leinwandElementFuellen(div, element) {
     div.innerHTML = '<div id="rezept-detail"></div>';
   } else if (element.typ === "gerade-offen") {
     div.innerHTML = '<div id="gerade-offen"></div>';
-  } else if (element.typ === "admin") {
-    div.innerHTML = `
-      <div class="admin-bereich">
-        <button id="admin-toggle" class="admin-toggle" type="button" aria-pressed="false">🔧 Admin-Modus</button>
-        <div class="admin-badge">🔧 Admin-Modus aktiv</div>
-      </div>
-    `;
   }
 }
 
@@ -1124,7 +1094,6 @@ async function seiteRendern(schemaPfad) {
 
   seitenleisteInitialisieren();
   sucheInitialisieren();
-  adminModusInitialisieren();
   seitenleisteSperrenAktualisieren();
   leinwandAnordnen();
 }
