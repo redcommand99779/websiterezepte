@@ -26,5 +26,121 @@
       "Währenddessen das Soßenpulver mit dem Zucker und einem kleinen Schluck der kalten Milch glatt rühren. Die restliche Milch aufkochen, das angerührte Pulver einrühren und unter Rühren kurz aufkochen lassen.",
       "Die Soße über die fertigen Bratäpfel gießen und mit Rosinen und Mandeln bestreuen."
     ]
+  },
+  {
+    "titel": "Elisenlebkuchen",
+    "kategorie": "Weihnachten",
+    "bild": "bilder/elisenlebkuchen.jpg",
+    "schwierigkeit": 2,
+    "tags": ["vegetarisch"],
+    "quelle": "nach einem Rezept von glutenfrei-kochen.de, in eigenen Worten neu geschrieben",
+    "zutaten": [
+      "5 Eier (Größe M)",
+      "400 g brauner Zucker",
+      "250 g gemahlene Haselnüsse",
+      "250 g gemahlene Mandeln",
+      "2 EL Speisestärke aus Mais",
+      "1 Päckchen Zitronat",
+      "1 Päckchen Orangeat",
+      "1 Päckchen Lebkuchengewürz (15 g)",
+      "100 g Puderzucker",
+      "2 EL Zitronensaft",
+      "100 g Schokoladenglasur",
+      "Geschälte Mandeln oder Streudekor zum Verzieren"
+    ],
+    "schritte": [
+      "Die Eier mit dem braunen Zucker lange rühren, bis die Masse sehr schaumig ist.",
+      "Zitronat und Orangeat sehr fein hacken. Mit Haselnüssen, Mandeln, Speisestärke und Lebkuchengewürz mischen und unter die Eiermasse rühren.",
+      "Den Teig zugedeckt in einer Schüssel über Nacht in den Kühlschrank stellen.",
+      "Am nächsten Tag mit einem Esslöffel nicht zu dicke Häufchen auf ein Blech mit Backpapier setzen und mit nassen Fingern rund streichen. Noch einfacher geht es mit einem Spritzbeutel ohne Tülle.",
+      "Bei 170 °C etwa 20 Minuten backen. Die Lebkuchen sind dann noch weich und werden beim Abkühlen an der Luft fester.",
+      "Den Puderzucker mit dem Zitronensaft glatt rühren und die Schokoladenglasur schmelzen.",
+      "Die abgekühlten Lebkuchen mit einer der beiden Glasuren bestreichen und verzieren, solange sie noch feucht ist. Das Rezept ergibt etwa 20 bis 30 Stück."
+    ]
+  },
+  {
+    "titel": "Oblatenlebkuchen",
+    "kategorie": "Weihnachten",
+    "bild": "bilder/oblatenlebkuchen.jpg",
+    "schwierigkeit": 1,
+    "tags": ["vegetarisch"],
+    "zutaten": [
+      "70 g Margarine",
+      "150 g Zucker",
+      "2 Eier",
+      "200 g Mandeln",
+      "100 g Rosinen",
+      "100 g Zitronat",
+      "1 Päckchen Backpulver",
+      "1 Messerspitze gemahlene Nelken",
+      "1 TL Zimt",
+      "1 TL Kakao",
+      "1/8 l Milch",
+      "200 g Mehl",
+      "Backoblaten",
+      "Schokoladenglasur und bunte Streusel nach Belieben"
+    ],
+    "schritte": [
+      "Die Margarine mit den Eiern und dem Zucker schaumig rühren.",
+      "Mandeln, Rosinen, Zitronat, Backpulver, Nelken, Zimt, Kakao und Milch dazugeben und unterrühren. Das Mehl kommt ganz zum Schluss dazu.",
+      "Den Teig in kleinen Häufchen auf die Oblaten setzen.",
+      "Bei 160 bis 170 °C etwa 20 bis 25 Minuten backen.",
+      "Wer mag, gibt nach dem Abkühlen einen Klecks Schokoladenglasur darauf und bestreut ihn mit bunten Streuseln."
+    ]
+  },
+  {
+    "titel": "Kekse mit Schokostücken",
+    "kategorie": "Weihnachten",
+    "bild": "bilder/kekse-mit-schokostueckchen.jpg",
+    "dauer": 80,
+    "schwierigkeit": 1,
+    "tags": ["vegetarisch"],
+    "quelle": "nach einem Rezept aus einem Schär-Rezeptheft, in eigenen Worten neu geschrieben",
+    "zutaten": [
+      "200 g glutenfreie Mehlmischung für Kuchen und Kekse (z. B. Schär)",
+      "1 TL Backpulver",
+      "100 g Zucker",
+      "2 Prisen Vanillin",
+      "100 g kalte Butter",
+      "1 Ei",
+      "2-3 EL Schokoraspel",
+      "Etwas Milch zum Bestreichen",
+      "Flüssige Schokolade zum Verzieren"
+    ],
+    "schritte": [
+      "Mehlmischung, Backpulver, Zucker und Vanillin vermischen.",
+      "Die kalte Butter in Flöckchen und das Ei dazugeben und alles rasch mit den Händen zu einem Teig kneten. Zuletzt die Schokoraspel einarbeiten.",
+      "Den Teig zu Rollen von etwa 3 cm Durchmesser formen und eine Stunde im Kühlschrank ruhen lassen.",
+      "Den Backofen auf 180 °C vorheizen. Die Rollen in dünne Scheiben schneiden und auf ein Blech mit Backpapier legen.",
+      "Die Scheiben mit Milch bestreichen und etwa 10 Minuten goldbraun backen.",
+      "Nach dem Abkühlen nach Wunsch mit flüssiger Schokolade verzieren. Statt Schokoraspel gehen auch Kokosraspel, gemahlene Nüsse oder Rosinen."
+    ]
+  },
+  {
+    "titel": "Mürbeteigplätzchen",
+    "kategorie": "Weihnachten",
+    "bild": "bilder/muerbeteigplaetzchen.jpg",
+    "dauer": 80,
+    "schwierigkeit": 1,
+    "tags": ["vegetarisch"],
+    "quelle": "nach einem Rezept aus einem Schär-Rezeptheft, in eigenen Worten neu geschrieben",
+    "zutaten": [
+      "250 g glutenfreie Mehlmischung für Kuchen und Kekse (z. B. Schär)",
+      "125 g Zucker",
+      "125 g kalte Margarine",
+      "1 Päckchen Vanillezucker",
+      "1 Ei",
+      "Etwas geriebene Zitronenschale",
+      "Flüssige Schokolade nach Belieben"
+    ],
+    "schritte": [
+      "Die Mehlmischung auf die Arbeitsfläche sieben und in die Mitte eine Mulde drücken.",
+      "Zucker, Ei, Margarine, Vanillezucker und Zitronenschale in die Mulde geben.",
+      "Alles zügig mit den Händen verkneten, zu einer Kugel formen und mindestens eine Stunde kalt stellen.",
+      "Den Backofen auf 180 °C vorheizen. Den Teig zwischen zwei Lagen Backpapier etwa 5 mm dick ausrollen.",
+      "Plätzchen ausstechen und auf ein Blech mit Backpapier legen.",
+      "Etwa 10 Minuten backen, bis die Plätzchen leicht gebräunt sind.",
+      "Nach dem Abkühlen nach Wunsch mit flüssiger Schokolade verzieren."
+    ]
   }
 ]
