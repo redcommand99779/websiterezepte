@@ -592,6 +592,17 @@ function kochmodusOeffnen() {
   if (!detailRezept?.schritte?.length || kochmodusOffen) return;
 
   const rezept = detailRezept;
+  const faktor = rezept.portionen && detailPortionen ? detailPortionen / rezept.portionen : 1;
+
+  // Mengen zum Schritt: "schrittZutaten" nennt je Schritt die Nummern der Zutaten. Ohne die Angabe stehen alle da.
+  const mengen = i => {
+    const nummern = rezept.schrittZutaten?.[i] ?? rezept.zutaten?.map((_, n) => n) ?? [];
+    const zeilen = nummern.map(n => rezept.zutaten?.[n]).filter(Boolean);
+    return zeilen.length
+      ? `<ul class="kochmodus-mengen">${zeilen.map(z => `<li>${htmlEscape(zutatSkalieren(z, faktor))}</li>`).join("")}</ul>`
+      : "";
+  };
+
   const seiten = [
     {
       titel: `Zutaten${detailPortionen ? ` für ${detailPortionen} Portionen` : ""}`,
@@ -599,7 +610,7 @@ function kochmodusOeffnen() {
     },
     ...rezept.schritte.map((text, i) => ({
       titel: `Schritt ${i + 1} von ${rezept.schritte.length}`,
-      html: `<p class="kochmodus-text">${htmlEscape(text)}</p>`
+      html: `<p class="kochmodus-text">${htmlEscape(text)}</p>${mengen(i)}`
     }))
   ];
   if (!seiten[0].html) seiten.shift();

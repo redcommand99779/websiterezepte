@@ -692,6 +692,16 @@ body::after {
   line-height: 1.5;
 }
 
+.kochmodus-mengen {
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 1rem 0.75rem 2.2rem;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  line-height: 1.6;
+  background: var(--karte-bg);
+  border: 1px solid var(--akzent);
+  border-radius: 10px;
+}
+
 .kochmodus-zutaten {
   margin: 0;
   padding-left: 1.4rem;
